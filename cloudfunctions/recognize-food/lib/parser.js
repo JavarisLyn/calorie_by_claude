@@ -8,6 +8,9 @@ function stripCodeFence(text) {
 }
 
 function validateItem(item) {
+  if (item === null || typeof item !== 'object') {
+    throw new Error('数组元素非对象 (array item is not an object)');
+  }
   for (const field of REQUIRED_FIELDS) {
     if (!(field in item)) {
       throw new Error(`缺少字段 ${field} (missing field)`);

@@ -38,4 +38,8 @@ describe('parseModelOutput', () => {
   test('缺失字段时抛错', () => {
     expect(() => parseModelOutput('[{"name":"a"}]')).toThrow(/字段|field/i);
   });
+
+  test('数组元素非对象时抛错', () => {
+    expect(() => parseModelOutput('[null]')).toThrow(/数组|对象|array|object/i);
+  });
 });
