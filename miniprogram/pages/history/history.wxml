@@ -1,0 +1,31 @@
+<view class="container">
+  <block wx:if="{{groups.length > 0}}">
+    <view class="day-group" wx:for="{{groups}}" wx:key="date" wx:for-item="group">
+      <view class="day-header">
+        <text class="day-label">{{group._label}}</text>
+        <text class="day-kcal">{{group._totalKcal}} kcal</text>
+      </view>
+      <view class="day-meals">
+        <view
+          class="meal-card"
+          wx:for="{{group.meals}}"
+          wx:for-item="meal"
+          wx:key="_id"
+          bindtap="onTapMeal"
+          data-id="{{meal._id}}">
+          <image class="meal-img" src="{{meal.imageFileID}}" mode="aspectFill"/>
+          <view class="meal-body">
+            <view class="meal-items">{{meal._namesJoined}}</view>
+            <view class="meal-meta">
+              <text class="meal-time">{{meal._displayTime}}</text>
+              <text class="meal-kcal">{{meal.total.kcal}} kcal</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="loading-more" wx:if="{{loadingMore}}">加载中...</view>
+    <view class="no-more" wx:if="{{noMore}}">没有更早的记录了</view>
+  </block>
+  <view class="empty" wx:else>还没有任何记录</view>
+</view>
