@@ -1,0 +1,42 @@
+.container { padding-bottom: 60rpx; }
+
+.hero-img { width: 100%; display: block; }
+
+.card, .total-card {
+  background: #fff;
+  margin: 24rpx 32rpx 0;
+  border-radius: 16rpx;
+  padding: 32rpx;
+}
+
+.card-title { font-size: 28rpx; color: #666; margin-bottom: 24rpx; }
+
+.item { padding: 20rpx 0; border-bottom: 1rpx solid #f0f0f0; }
+.item:last-child { border-bottom: none; }
+.item-header { display: flex; justify-content: space-between; align-items: baseline; }
+.item-name { font-size: 32rpx; color: #222; font-weight: 500; }
+.item-kcal { font-size: 28rpx; color: #07c160; font-weight: 500; }
+.item-detail {
+  display: flex;
+  gap: 24rpx;
+  font-size: 24rpx;
+  color: #888;
+  margin-top: 12rpx;
+  flex-wrap: wrap;
+}
+
+.total-row { display: flex; justify-content: space-between; padding: 12rpx 0; font-size: 30rpx; color: #333; }
+.total-row.sub { font-size: 26rpx; color: #777; }
+.total-kcal { color: #07c160; font-weight: 600; font-size: 36rpx; }
+
+.delete-btn {
+  margin: 60rpx 32rpx 0;
+  background: transparent;
+  color: #e64340;
+  font-size: 28rpx;
+  border: 1rpx solid #e64340;
+  border-radius: 12rpx;
+}
+.delete-btn::after { border: none; }
+
+.loading { text-align: center; padding: 200rpx 0; color: #999; }

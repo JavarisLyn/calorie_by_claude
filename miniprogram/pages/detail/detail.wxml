@@ -1,0 +1,29 @@
+<view class="container" wx:if="{{meal}}">
+  <image class="hero-img" src="{{meal.imageFileID}}" mode="widthFix" bindtap="onPreviewImage"/>
+
+  <view class="card">
+    <view class="card-title">食物明细</view>
+    <view class="item" wx:for="{{meal.items}}" wx:key="index">
+      <view class="item-header">
+        <text class="item-name">{{item.name}}</text>
+        <text class="item-kcal">{{item.kcal}} kcal</text>
+      </view>
+      <view class="item-detail">
+        <text>{{item.weight_g}}g</text>
+        <text>蛋白 {{item.protein_g}}g</text>
+        <text>脂肪 {{item.fat_g}}g</text>
+        <text>碳水 {{item.carbs_g}}g</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="total-card">
+    <view class="total-row"><text>总热量</text><text class="total-kcal">{{meal.total.kcal}} kcal</text></view>
+    <view class="total-row sub"><text>蛋白质</text><text>{{meal.total.protein_g}}g</text></view>
+    <view class="total-row sub"><text>脂肪</text><text>{{meal.total.fat_g}}g</text></view>
+    <view class="total-row sub"><text>碳水化合物</text><text>{{meal.total.carbs_g}}g</text></view>
+  </view>
+
+  <button class="delete-btn" bindtap="onDelete">删除这条记录</button>
+</view>
+<view class="loading" wx:else>加载中...</view>
