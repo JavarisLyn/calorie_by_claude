@@ -17,3 +17,6 @@ yarn-error.log*
 
 # Wechat devtools
 project.private.config.json
+
+# Jest
+coverage/
