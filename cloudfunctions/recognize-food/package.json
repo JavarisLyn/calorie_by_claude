@@ -1,0 +1,10 @@
+{
+  "name": "recognize-food",
+  "version": "1.0.0",
+  "description": "识别食物并保存到 meals 集合",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "axios": "^1.6.0"
+  }
+}
