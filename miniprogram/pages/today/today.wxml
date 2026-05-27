@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="summary">
+    <view class="kcal-big">{{total.kcal}}</view>
+    <view class="kcal-label">kcal 今日总摄入</view>
+    <view class="macros">
+      <view class="macro">
+        <view class="macro-val">{{total.protein_g}}g</view>
+        <view class="macro-label">蛋白质</view>
+      </view>
+      <view class="macro">
+        <view class="macro-val">{{total.fat_g}}g</view>
+        <view class="macro-label">脂肪</view>
+      </view>
+      <view class="macro">
+        <view class="macro-val">{{total.carbs_g}}g</view>
+        <view class="macro-label">碳水</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="meals" wx:if="{{meals.length > 0}}">
+    <view
+      class="meal-card"
+      wx:for="{{meals}}"
+      wx:key="_id"
+      bindtap="onTapMeal"
+      data-id="{{item._id}}">
+      <image class="meal-img" src="{{item.imageFileID}}" mode="aspectFill"/>
+      <view class="meal-body">
+        <view class="meal-items">{{item._namesJoined}}</view>
+        <view class="meal-meta">
+          <text class="meal-time">{{item._displayTime}}</text>
+          <text class="meal-kcal">{{item.total.kcal}} kcal</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>今天还没记录</view>
+</view>
