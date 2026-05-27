@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="hero">
+    <button class="capture-btn" bindtap="onCapture" disabled="{{loading}}">
+      <text wx:if="{{!loading}}">📷  拍照识别</text>
+      <text wx:else>识别中...</text>
+    </button>
+    <view class="hint">拍下你刚吃的，自动估算热量与营养</view>
+  </view>
+
+  <view class="recent" wx:if="{{recent.length > 0}}">
+    <view class="recent-title">最近记录</view>
+    <view class="recent-list">
+      <view
+        class="recent-card"
+        wx:for="{{recent}}"
+        wx:key="_id"
+        bindtap="onTapMeal"
+        data-id="{{item._id}}">
+        <image class="recent-img" src="{{item.imageFileID}}" mode="aspectFill"/>
+        <view class="recent-info">
+          <view class="recent-kcal">{{item.total.kcal}} kcal</view>
+          <view class="recent-time">{{item._displayTime}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

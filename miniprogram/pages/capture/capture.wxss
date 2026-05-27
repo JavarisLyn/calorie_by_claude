@@ -1,0 +1,38 @@
+.container { padding: 40rpx 32rpx; }
+
+.hero { padding: 80rpx 0 60rpx; text-align: center; }
+
+.capture-btn {
+  width: 400rpx;
+  height: 400rpx;
+  border-radius: 50%;
+  background: #07c160;
+  color: #fff;
+  font-size: 40rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(7,193,96,0.3);
+}
+.capture-btn[disabled] { background: #999; box-shadow: none; }
+.capture-btn::after { border: none; }
+
+.hint { margin-top: 40rpx; color: #888; font-size: 26rpx; }
+
+.recent { margin-top: 60rpx; }
+.recent-title { font-size: 28rpx; color: #666; margin-bottom: 20rpx; }
+.recent-list { display: flex; flex-direction: column; gap: 16rpx; }
+
+.recent-card {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  padding: 16rpx;
+}
+.recent-img { width: 120rpx; height: 120rpx; border-radius: 8rpx; }
+.recent-info { margin-left: 20rpx; display: flex; flex-direction: column; justify-content: center; }
+.recent-kcal { font-size: 32rpx; font-weight: 500; color: #222; }
+.recent-time { font-size: 24rpx; color: #999; margin-top: 8rpx; }
